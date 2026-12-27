@@ -1,0 +1,23 @@
+search:
+  fields:
+    query:
+      required: true
+      example: "Christmas hits"
+      selector:
+        text:
+    types:
+      example: ["track", "playlist"]
+      selector:
+        select:
+          multiple: true
+          options:
+            - track
+            - album
+            - playlist
+            - artist
+    limit:
+      example: 10
+      selector:
+        number:
+          min: 1
+          max: 10

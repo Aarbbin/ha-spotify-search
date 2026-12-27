@@ -1,0 +1,13 @@
+{
+  "domain": "spotify_search",
+  "name": "Spotify Search",
+  "codeowners": ["@Aarbbin"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/Aarbbin/ha-spotify-search",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Aarbbin/ha-spotify-search/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
