@@ -18,3 +18,14 @@ response_variable: results
 ```
 Each result has `name`, `uri`, `url` (open.spotify.com link), `image`, plus `artists`/`album` (songs), `artists`/`year` (albums), `owner` (playlists).
 Play a result on Sonos with `media_player.play_media`, using the `url` as `media_content_id`.
+
+## Now playing (one media control for your phone)
+
+Since 1.1.0 the integration also adds `media_player.now_playing`. It follows
+whichever Sonos speaker is playing (the group's main speaker when rooms are
+grouped) and passes play/pause, skip, seek, shuffle, repeat and volume through
+to it. Group volume keeps each speaker's balance. It shows as off when nothing
+is playing, and hides 15 minutes after the music is paused.
+
+On Android: Home Assistant app > Settings > Companion app > Media controls >
+Add media player > **Now playing**.
