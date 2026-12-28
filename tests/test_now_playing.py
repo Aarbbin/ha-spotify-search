@@ -64,3 +64,24 @@ async def test_paused_stays_then_hides(hass):
         assert hass.states.get(NP).state == "paused"
         import asyncio; await asyncio.sleep(0.2); await hass.async_block_till_done()
         assert hass.states.get(NP).state == "off"
+
+async def test_tv_sound_is_ignored(hass):
+    _reg(hass)
+    for n in ("kitchen", "loft", "bedroom"): S(hass, n, "idle")
+    await _setup(hass)
+    # a soundbar playing the TV's sound does not show up
+    S(hass, "kitchen", "playing", source="TV", media_content_id="x-sonos-htastream:RINCON_X01400:spdif")
+    await hass.async_block_till_done()
+    assert hass.states.get(NP).state == "off"
+    # music elsewhere still shows, even while the TV keeps playing
+    S(hass, "loft", "playing", media_title="Song A")
+    await hass.async_block_till_done()
+    assert hass.states.get(NP).attributes["source_entity"] == "media_player.loft"
+    # music on the soundbar, then it switches to TV: hidden again
+    S(hass, "loft", "idle")
+    S(hass, "kitchen", "playing", media_title="Song B", media_content_id="x-sonos-spotify:abc")
+    await hass.async_block_till_done()
+    assert hass.states.get(NP).attributes["source_entity"] == "media_player.kitchen"
+    S(hass, "kitchen", "playing", source="TV", media_content_id="x-sonos-htastream:RINCON_X01400:spdif")
+    await hass.async_block_till_done()
+    assert hass.states.get(NP).state == "off"

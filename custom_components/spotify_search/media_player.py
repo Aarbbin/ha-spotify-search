@@ -26,6 +26,14 @@ SOURCE_PLATFORM = "sonos"
 # How long a paused room keeps the control on screen before it hides.
 PAUSED_HOLD = 15 * 60
 
+
+def _is_tv(state: Any) -> bool:
+    """True when a soundbar is only playing the TV's sound (not music)."""
+    attrs = state.attributes
+    return attrs.get("source") == "TV" or str(
+        attrs.get("media_content_id") or ""
+    ).startswith("x-sonos-htastream:")
+
 PASS_FEATURES = (
     F.PLAY
     | F.PAUSE
@@ -82,7 +90,9 @@ class NowPlayingPlayer(MediaPlayerEntity):
         playing = [
             s
             for e in self._candidates()
-            if (s := self.hass.states.get(e)) and s.state == MediaPlayerState.PLAYING
+            if (s := self.hass.states.get(e))
+            and s.state == MediaPlayerState.PLAYING
+            and not _is_tv(s)
         ]
         if playing:
             # Most recently started wins; use the group's main speaker.
@@ -92,7 +102,7 @@ class NowPlayingPlayer(MediaPlayerEntity):
             self._cancel_hide()
             return
         src = self.hass.states.get(self._source) if self._source else None
-        if src and src.state == MediaPlayerState.PAUSED:
+        if src and src.state == MediaPlayerState.PAUSED and not _is_tv(src):
             if self._paused_since is None:
                 self._paused_since = datetime.now()
                 self._cancel_hide()

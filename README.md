@@ -25,7 +25,8 @@ Since 1.1.0 the integration also adds `media_player.now_playing`. It follows
 whichever Sonos speaker is playing (the group's main speaker when rooms are
 grouped) and passes play/pause, skip, seek, shuffle, repeat and volume through
 to it. Group volume keeps each speaker's balance. It shows as off when nothing
-is playing, and hides 15 minutes after the music is paused.
+is playing, and hides 15 minutes after the music is paused. A soundbar that is
+only playing the TV's sound is ignored (since 1.1.1).
 
 On Android: Home Assistant app > Settings > Companion app > Media controls >
 Add media player > **Now playing**.
